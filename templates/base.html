@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Boulangerie Scolaire{% endblock %}</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+  
+    <!-- <header>...</header> -->
+    <main>
+        {% block content %}
+
+        <h1>Les produits de la Boulangerie : </h1>
+        <br>
+        {% include "produits.html" %}
+        <br>
+         {% include "form.html" %}
+
+        {% endblock %}
+
+    </main>
+</body>
+</html>

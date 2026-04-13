@@ -1,0 +1,123 @@
+body{
+    font-family:arial;
+    background-color : #00af98;
+    padding:50px;
+}
+
+h1{
+    color: white;
+    font-size: 40px;
+}
+h2{
+    color: white;
+    font-size: 20px;
+}
+
+h4{
+    color: white;
+    font-size: 20px;
+}
+.container{
+    width:100%;
+    display:flex;
+    flex-direction:row;
+    gap: 10px;
+
+}
+
+
+.grid-produit{
+ 
+    width:100vh;
+    height:auto;
+    padding:10px;
+    background-color : white;
+    border-radius:10px;
+    display : flex;
+    justify-content: center;
+    align-items:center;
+    flex-direction:column;
+    border: 5px solid #73c49e ;
+}
+
+.table-commandes{
+ 
+    width:100%;
+    height:auto;
+    background-color : white;
+    border-radius:10px;
+    border: 5px solid #73c49e ;
+}
+
+.table-commandes th,
+.table-commandes td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+form{
+width:full;
+height:auto;
+background-color:white;
+display:flex;
+flex-direction: column;
+padding:50px;
+border-radius:20px;
+border: 5px solid #73c49e;
+}
+
+input{
+    height:40px;
+    border-radius:10px;
+    font-size:20px;
+    border: 2px solid #d3d3d3;
+    background-color : #eeeeee;
+}
+
+option{
+    height:40px;
+    border-radius:10px;
+    font-size:20px;
+    border: 2px solid #d3d3d3;
+    background-color : #eeeeee;
+    padding:5px;
+}
+
+select{
+    height:40px;
+    border-radius:10px;
+    font-size:20px;
+    border: 2px solid #d3d3d3;
+    background-color : #eeeeee;
+   
+}
+
+button{
+    height:50px;
+    width:auto;
+    border-radius:10px;
+    border: 3px solid #000000;
+    font-size:20px;
+    background-color: #00af98;
+    font-weight: bold;
+    color:white;
+}
+
+.form-filtre{
+    padding:15px;
+    width:full;
+    height: auto;
+
+}
+
+.input-filtre{
+    height: 30px;
+}
+
+.button-filtre{
+    height: 30px;
+    border:1px solid black ;
+    font-size:15px;
+    color: white;
+     background-color: black;
+}

@@ -1,0 +1,30 @@
+
+    {% extends "base.html" %}
+
+{% block content %}
+
+<h2>Nos Produits</h2>
+
+<div class="container">
+    {% for produit in view_produits %}
+        <div class="grid-produit">
+            <h3>{{ produit.nom }}</h3>
+            <p>Prix : {{ produit.prix }} €</p>
+        </div>
+    {% endfor %}
+</div>
+<!-- affichage des message flash -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flash-messages">
+      {% for category, message in messages %}
+        <li class="flash {{ category }}">
+          {{ message }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+{% endblock %}
+

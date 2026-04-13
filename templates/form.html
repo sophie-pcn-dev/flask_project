@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Commande - Établissement scolaire</h2>
+
+<form method="POST" action="{{ url_for('passer_commande') }}">
+
+    <label>Nom de l'établissement</label><br>
+    <input type="text" name="etablissement" required>
+    <br><br>
+
+    <label>Produit</label><br>
+    <select name="produit_id" id="produit" required>
+
+        {% for produit in view_produits %}
+
+            <option value="{{ produit.id }}" data-prix="{{ produit.prix }}">
+
+                {{ produit.nom }} - {{ produit.prix }} €
+
+            </option>
+
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label>Quantité</label><br>
+    <input type="number" name="quantite" id="quantite" min="1" max="50" value="1" required>
+
+    <br><br>
+
+    <p>
+        Total : <strong><span id="total">0</span> €</strong>
+    </p>
+
+    <button type="submit" name="actionBtn" value="validate">
+        Valider la commande
+    </button>
+
+</form>
+
+<script>
+//charger dynamiquement le prix total en fonction de la quantité choisie
+document.addEventListener("DOMContentLoaded", function () {
+
+    const produitSelect = document.getElementById("produit");
+    const quantiteInput = document.getElementById("quantite");
+    const totalSpan = document.getElementById("total");
+
+    function updateTotal() {
+        const prix = parseFloat(produitSelect.selectedOptions[0].dataset.prix) || 0;
+
+        const quantite = parseInt(quantiteInput.value) || 0;
+
+        totalSpan.textContent = (prix * quantite).toFixed(2);;
+    }
+
+    updateTotal();
+
+    produitSelect.addEventListener("change", updateTotal);
+    quantiteInput.addEventListener("input", updateTotal);
+    // si select et input change alors j'appelle la fonction
+    // "change" et "input" = évènement natifs
+});
+
+</script>
+
+{% endblock %}

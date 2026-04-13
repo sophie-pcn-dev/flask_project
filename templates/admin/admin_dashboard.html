@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord administrateur</title>
+    <link rel="stylesheet" href="../../static/style.css">
+</head>
+<body>
+
+{% block content %}
+
+<h1>Espace admin : {{id_admin}}</h1>
+
+<!-- se déconnecter -->
+<a href="{{ url_for('logout_admin') }}" class="logout">Se déconnecter</a>
+
+<br><br>
+
+{{admin_nom_prenom}}
+
+<h2>Statistiques</h2>
+
+<table class="table-commandes">
+    <thead>
+        <tr>
+            <th>Catégorie</th>
+            <th>Nombre de commandes</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for stat in stats_commandes %}
+        <tr>
+            <td>{{ stat.categorie }}</td>
+            <td>{{ stat.total }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="2">Aucune statistique</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Filtrer par date</h4>
+
+<form class="form-filtre" method="GET" action="{{ url_for('admin_dashboard') }}">
+    <label>Date :</label>
+    <input class="input-filtre" type="date" name="date" value="{{ selected_date or '' }}">
+    <br>
+    <button class="button-filtre" type="submit">Filtrer</button>
+    <br>
+    <a href="{{ url_for('admin_dashboard') }}">Réinitialiser</a>
+</form>
+
+<h2>Les commandes</h2>
+
+<table class="table-commandes">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Établissement</th>
+            <th>Produit</th>
+            <th>Quantité</th>
+            <th>Date</th>
+            <th>Statut</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for commande in view_commandes %}
+        <tr>
+            <td>{{ commande.id }}</td>
+            <td>{{ commande.etablissement }}</td>
+            <td>{{ commande.produit_id }}</td>
+            <td>{{ commande.quantite }}</td>
+            <td>{{ commande.date_commande }}</td>
+            <td>{{ commande.statut }}</td>
+            <td>
+                <a href="{{ url_for('annuler_commande', commande_id=commande.id) }}">
+                    Annuler
+                </a>
+            </td>
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="6">Aucune commande</td>
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+</table>
+
+{% endblock %}
+
+</body>
+</html>
